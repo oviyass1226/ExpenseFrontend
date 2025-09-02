@@ -20,7 +20,7 @@ function ExpenseContainer() {
   const [expense,setExpense]=useState([]);
 
   async function addExpense(title,amount){
-    const NewExpense = await fetch("http://localhost:7777/post",{
+    const NewExpense = await fetch("https://expensebackend-1-wdn8.onrender.com/post",{
     method : "POST",
     headers : {"Content-Type":"application/json"},
     body : JSON.stringify({title,amount})
@@ -39,7 +39,7 @@ function ExpenseContainer() {
   // }
 
 async function getExpenses(){
-  const response = await fetch('http://localhost:7777/student')
+  const response = await fetch('https://expensebackend-1-wdn8.onrender.com/get')
   const data = await response.json();
   console.log(data.expense)
   setExpense(data.expense)
@@ -52,7 +52,7 @@ useEffect(()=>{
 
 
   async function deleteExpense(id){
-    await fetch(`http://localhost:7777/delete/${id}`,{
+    await fetch(`https://expensebackend-1-wdn8.onrender.com/delete/${id}`,{
       method : "DELETE"
     })
     getExpenses();
