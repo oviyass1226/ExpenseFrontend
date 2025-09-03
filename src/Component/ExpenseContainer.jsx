@@ -27,6 +27,7 @@ function ExpenseContainer() {
   })
   const data = await NewExpense.json()
   console.log(data)
+  setExpense([...expense,data.expense])
   }
 
   // function addExpense(title,amount){
